@@ -158,15 +158,23 @@ for plate_num in plates:
     # Full Test Length AUC Calcs
     auc_b = np.trapezoid(ncr_p1b, x=pd.Series(times)/pd.Series(times).max(), axis=1)
     auc_m = np.trapezoid(ncr_p1m, x=pd.Series(times)/pd.Series(times).max(), axis=1)
+    auc_bct = np.trapezoid(ncr_bct, x=pd.Series(times)/pd.Series(times).max(), axis=1)
+    auc_mct = np.trapezoid(ncr_mct, x=pd.Series(times)/pd.Series(times).max(), axis=1)
     auc_diff = auc_b - auc_m
-    print(f"Blood Sim: {auc_b[-1]*100}%")
-    print(f"Mucus Sim: {auc_m[-1]*100}%")
-    print(f"Difference: {auc_diff[-1]*100}%")
+    print(f"Blood Sim: {auc_b[-1]}")
+    print(f"Mucus Sim: {auc_m[-1]}")
+    print(f"Blood Control: {auc_bct[-1]}")
+    print(f"Mucus Control: {auc_mct[-1]}")
+    print(f"Difference: {auc_diff[-1]}")
 
-    #20 minute AUC Calcs
-    auc_b = np.trapezoid(ncr_p1b.iloc[:,:4], x=pd.Series(times[:4])/20, axis=1)
-    auc_m = np.trapezoid(ncr_p1m.iloc[:,:4], x=pd.Series(times[:4])/20, axis=1)
+    #10 minute AUC Calcs
+    auc_b = np.trapezoid(ncr_p1b.iloc[:,:2], x=pd.Series(times[:2])/10, axis=1)
+    auc_m = np.trapezoid(ncr_p1m.iloc[:,:2], x=pd.Series(times[:2])/10, axis=1)
+    auc_bct = np.trapezoid(ncr_bct.iloc[:,:2], x=pd.Series(times[:2])/10, axis=1)
+    auc_mct = np.trapezoid(ncr_mct.iloc[:,:2], x=pd.Series(times[:2])/10, axis=1)
     auc_diff = auc_b - auc_m
-    print(f"Short-Term Blood Sim: {auc_b[-1]*100}%")
-    print(f"Short-Term Mucus Sim: {auc_m[-1]*100}%")
-    print(f"Short-Term Difference: {auc_diff[-1]*100}%")
+    print(f"Short-Term Blood Sim: {auc_b[-1]}")
+    print(f"Short-Term Mucus Sim: {auc_m[-1]}")
+    print(f"Short-Term Blood Control: {auc_bct[-1]}")
+    print(f"Short-Term Mucus Control: {auc_mct[-1]}")
+    print(f"Short-Term Difference: {auc_diff[-1]}")
